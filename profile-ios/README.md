@@ -30,4 +30,11 @@ python3 cardboard/profile-ios/Tests/PackageTest.py
 bash cardboard/profile-ios/Tools/check_objc_syntax.sh
 ```
 
+The home-screen icon is `Resources/AppIcon.svg`, our own drawing: a viewer's code card standing in the viewer of Flat Headset's icon. After changing it, render the picture Xcode takes (needs `rsvg-convert` and Pillow); `--check` fails when the two differ:
+
+```sh
+python3 cardboard/profile-ios/Tools/make_app_icon.py
+python3 cardboard/profile-ios/Tools/make_app_icon.py --check
+```
+
 Run these in an isolated container without a network. Optional `Tests/QRImageTest.py check/scan-test` requires python-qrcode, Pillow and pyzbar; it feeds independently decoded QR pixels through the real profile policy. It does not exercise AVFoundation. The authored Objective-C declarations check language syntax, ARC, blocks and C++ members, not Apple's API or ABI. Only the hosted build checks those; camera capture, app-to-app opening and the optical result require a phone session after all three packages are ready.

@@ -30,6 +30,9 @@ def check(ipa):
         info = plistlib.loads(archive.read(PREFIX+'Info.plist'))
         for key, value in {'CFBundleIdentifier':'org.sparkyos.cardboard', 'CFBundleExecutable':'CardboardProfile', 'CFBundleDisplayName':'Cardboard', 'MinimumOSVersion':'16.0'}.items():
             require(info.get(key) == value, 'Unexpected '+key)
+        # The home screen shows a blank tile for an app without an icon; Xcode names the icon's files here when the catalogue has one.
+        icons = info.get('CFBundleIcons', {}).get('CFBundlePrimaryIcon', {}).get('CFBundleIconFiles', [])
+        require(icons and all(any(n.startswith(PREFIX+icon) and n.endswith('.png') for n in names) for icon in icons), 'The app has no icon')
         binary = archive.read(PREFIX+'CardboardProfile')
         require(len(binary) >= 32, 'Truncated executable')
         magic, cpu, subtype, kind, count, size, flags, reserved = struct.unpack_from('<8I', binary)
@@ -63,7 +66,7 @@ def main():
     entry = {'role':'cardboard', 'path':a.ipa.name, 'sha256':digest, 'bundle_id':info['CFBundleIdentifier']}
     a.ipa.with_name('cardboard-artifact.json').write_text(json.dumps({'commit':a.commit, 'workflow_commit':a.workflow_commit, 'apps':[entry]}, indent=2)+'\n')
     a.ipa.with_name('SHA256SUMS').write_text(f'{digest}  {a.ipa.name}\n')
-    print('PASS: unsigned arm64 Cardboard IPA, ten languages, licences, renewal entry and SHA-256')
+    print('PASS: unsigned arm64 Cardboard IPA, its icon, ten languages, licences, renewal entry and SHA-256')
 
 if __name__ == '__main__':
     main()
