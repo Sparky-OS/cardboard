@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The viewer profile program's icon: a viewer's code card standing in the viewer. The viewer is Flat Headset's own drawing, so the two programs read as one family. Our drawing, not Google's Cardboard mark. Render: Tools/make_app_icon.py -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <defs>
+    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="88" y2="108"><stop offset="0" stop-color="#246a91"/><stop offset="0.5" stop-color="#174c71"/><stop offset="1" stop-color="#08263f"/></linearGradient>
+    <linearGradient id="card" gradientUnits="userSpaceOnUse" x1="54" y1="21" x2="54" y2="58"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e6ee"/></linearGradient>
+    <linearGradient id="shell" gradientUnits="userSpaceOnUse" x1="54" y1="39" x2="54" y2="70"><stop offset="0" stop-color="#f5fafc"/><stop offset="0.38" stop-color="#bdcfd9"/><stop offset="0.52" stop-color="#8fa7b8"/><stop offset="1" stop-color="#465e73"/></linearGradient>
+    <linearGradient id="chamber" gradientUnits="userSpaceOnUse" x1="54" y1="42" x2="54" y2="65"><stop offset="0" stop-color="#203c54"/><stop offset="1" stop-color="#0b1728"/></linearGradient>
+    <linearGradient id="lens" gradientUnits="userSpaceOnUse" x1="54" y1="43" x2="54" y2="63"><stop offset="0" stop-color="#d1f9ff"/><stop offset="0.36" stop-color="#67d4f5"/><stop offset="0.57" stop-color="#218dcd"/><stop offset="1" stop-color="#164b87"/></linearGradient>
+  </defs>
+  <path d="M0 0H108V108H0Z" fill="url(#back)"/>
+  <!-- the code card -->
+  <rect x="35" y="21" width="38" height="38" rx="3.5" fill="url(#card)" stroke="#122b41" stroke-width="1.4"/>
+  <g fill="#101e31">
+    <path d="M38.5 24.5h11v11h-11Zm2.6 2.6v5.8h5.8v-5.8Z" fill-rule="evenodd"/><rect x="42.6" y="28.6" width="2.8" height="2.8"/>
+    <path d="M58.5 24.5h11v11h-11Zm2.6 2.6v5.8h5.8v-5.8Z" fill-rule="evenodd"/><rect x="62.6" y="28.6" width="2.8" height="2.8"/>
+    <rect x="51.4" y="24.5" width="2.6" height="2.6"/><rect x="54" y="27.1" width="2.6" height="2.6"/><rect x="51.4" y="29.7" width="2.6" height="2.6"/><rect x="54" y="32.9" width="2.6" height="2.6"/>
+    <rect x="38.5" y="37.6" width="2.6" height="2.6"/><rect x="43.7" y="37.6" width="5.2" height="2.6"/><rect x="51.4" y="37.6" width="2.6" height="2.6"/><rect x="56.6" y="37.6" width="2.6" height="2.6"/><rect x="61.8" y="37.6" width="5.2" height="2.6"/>
+    <rect x="41.1" y="40.9" width="2.6" height="2.6"/><rect x="48.9" y="40.9" width="5.1" height="2.6"/><rect x="59.2" y="40.9" width="2.6" height="2.6"/><rect x="66.9" y="40.9" width="2.6" height="2.6"/>
+  </g>
+  <!-- the viewer, eight units lower than in Flat Headset's icon -->
+  <g transform="translate(0 8)">
+    <path d="M31 39 H77 Q83 39 83 45 L81 62 Q80 69 73 69 H63 L59 63 Q54 57 49 63 L45 69 H35 Q28 69 27 62 L25 45 Q25 39 31 39Z" fill="url(#shell)" stroke="#17334b" stroke-width="1.4"/>
+    <path d="M30 41 H78" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M34 43 H74 Q79 43 79 48 L78 59 Q77 64 72 64 H64 L60 59 Q54 53 48 59 L44 64 H36 Q31 64 30 59 L29 48 Q29 43 34 43Z" fill="url(#chamber)"/>
+    <circle cx="40" cy="53" r="10" fill="#90b7ce"/><circle cx="68" cy="53" r="10" fill="#90b7ce"/>
+    <circle cx="40" cy="53" r="8.5" fill="url(#lens)"/><circle cx="68" cy="53" r="8.5" fill="url(#lens)"/>
+    <path d="M34 49 Q38 44 44 48 L39 53 H33Z" fill="#ffffff" fill-opacity="0.65"/><path d="M62 49 Q66 44 72 48 L67 53 H61Z" fill="#ffffff" fill-opacity="0.65"/>
+    <circle cx="40" cy="53" r="5" fill="#143c67" fill-opacity="0.8"/><circle cx="68" cy="53" r="5" fill="#143c67" fill-opacity="0.8"/>
+  </g>
+</svg>
